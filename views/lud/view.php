@@ -1,5 +1,6 @@
 <?php
 
+use app\models\Lud;
 use yii\helpers\Html;
 use yii\widgets\DetailView;
 
@@ -10,6 +11,11 @@ $this->title = $model->name;
 $this->params['breadcrumbs'][] = ['label' => 'Luds', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 \yii\web\YiiAsset::register($this);
+function typeGet(int $i)
+{
+    $types = Lud::TYPE;
+    return $types[$i];
+}
 ?>
 <div class="lud-view">
 
@@ -29,11 +35,15 @@ $this->params['breadcrumbs'][] = $this->title;
     <?= DetailView::widget([
         'model' => $model,
         'attributes' => [
-            'id',
             'name',
             'tel',
             'email:email',
-            'type',
+            [
+                'attribute' => 'type',
+                'value' => function ($model) {
+                    return typeGet($model->type);
+                }
+            ]
         ],
     ]) ?>
 

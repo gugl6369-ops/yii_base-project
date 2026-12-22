@@ -16,6 +16,15 @@ $this->params['breadcrumbs'][] = $this->title;
 
     <h1><?= Html::encode($this->title) ?></h1>
 
+    <?php
+        $form = \yii\widgets\ActiveForm::begin(['method' => 'get', 'action'=> ['index']]);
+    ?>
+    <?=  $form->field($searchModel, 'search')->input('search') ?>
+    <button type="submit">Поиск</button>
+    <?php
+        \yii\widgets\ActiveForm::end()
+    ?>
+
     <p>
         <?= Html::a('Create Meet', ['create'], ['class' => 'btn btn-success']) ?>
     </p>
@@ -25,12 +34,14 @@ $this->params['breadcrumbs'][] = $this->title;
         'dataProvider' => $dataProvider,
         'columns' => [
             ['class' => 'yii\grid\SerialColumn'],
-
-            'id',
             'name',
             'date',
-            'lud_id',
-            'user_id',
+            [
+                'attribute' => 'lud_id',
+                'value' => function($model){
+                    return $model->lud->name;
+                }
+            ],
             [
                 'class' => ActionColumn::className(),
                 'urlCreator' => function ($action, Meet $model, $key, $index, $column) {

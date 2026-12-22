@@ -2,9 +2,13 @@
 
 namespace app\controllers;
 
+use app\models\Lud;
 use app\models\Meet;
+use app\models\MeetSearch;
+use http\Env\Request;
 use Yii;
 use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
@@ -39,22 +43,22 @@ class MeetController extends Controller
      */
     public function actionIndex()
     {
-        $dataProvider = new ActiveDataProvider([
-            'query' => Meet::find()->addSelect(['name', 'tel','email', 'type'])->where(['user_id' => Yii::$app->user->identity->id]),
-            /*
-            'pagination' => [
-                'pageSize' => 50
-            ],
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC,
-                ]
-            ],
-            */
-        ]);
+
+        $searchModel = new MeetSearch();
+
+        $dataProvider = $searchModel->search($this->request->queryParams);
+
+//        $dataProvider = new ActiveDataProvider([
+//            'query' => Meet::find()
+//                ->where(['user_id' => Yii::$app->user->identity->id])
+//                ->with('lud')
+//                ->andFilterWhere(['like', 'name', $search]),
+//        ]);
+
 
         return $this->render('index', [
             'dataProvider' => $dataProvider,
+            'searchModel' => $searchModel,
         ]);
     }
 
@@ -79,8 +83,10 @@ class MeetController extends Controller
     public function actionCreate()
     {
         $model = new Meet();
+        $user_id = Yii::$app->user->identity->id;
 
         if ($this->request->isPost) {
+            $model['user_id'] = $user_id;
             if ($model->load($this->request->post()) && $model->save()) {
                 return $this->redirect(['view', 'id' => $model->id]);
             }
@@ -90,6 +96,7 @@ class MeetController extends Controller
 
         return $this->render('create', [
             'model' => $model,
+            'lud' => ArrayHelper::map(Lud::find()->where(['user_id' => $user_id ])->all(), 'id', 'name'),
         ]);
     }
 

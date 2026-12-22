@@ -32,8 +32,12 @@ $this->params['breadcrumbs'][] = $this->title;
             'id',
             'name',
             'date',
-            'lud_id',
-            'user_id',
+            [
+                'attribute' => 'lud_id',
+                'value' => function ($model) {
+                    return $model->lud->name;
+                }
+            ]
         ],
     ]) ?>
 

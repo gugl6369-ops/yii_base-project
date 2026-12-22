@@ -40,7 +40,7 @@ class LudController extends Controller
     public function actionIndex()
     {
         $dataProvider = new ActiveDataProvider([
-            'query' => Lud::find()->addSelect(['name', 'tel','email', 'type'])->where(['user_id' => Yii::$app->user->identity->id])->with(),
+            'query' => Lud::find()->addSelect(['id','name', 'tel','email', 'type'])->where(['user_id' => Yii::$app->user->identity->id]),
             /*
             'pagination' => [
                 'pageSize' => 50
@@ -113,6 +113,7 @@ class LudController extends Controller
 
         return $this->render('update', [
             'model' => $model,
+            'type' => Lud::TYPE,
         ]);
     }
 

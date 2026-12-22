@@ -20,7 +20,11 @@ function typeGet(int $i)
 <div class="lud-index">
 
     <h1><?= Html::encode($this->title) ?></h1>
-
+    <form action="">
+        <label>
+            <input type="search" placeholder="поиск" name="search">
+        </label>
+    </form>
     <p>
         <?= Html::a('Create Lud', ['create'], ['class' => 'btn btn-success']) ?>
     </p>
@@ -30,7 +34,6 @@ function typeGet(int $i)
         'dataProvider' => $dataProvider,
         'columns' => [
             ['class' => 'yii\grid\SerialColumn'],
-
             'name',
             'tel',
             'email:email',
