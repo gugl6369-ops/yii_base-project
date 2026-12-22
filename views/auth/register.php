@@ -12,10 +12,10 @@ use yii\widgets\ActiveForm;
     <?php $form = ActiveForm::begin(); ?>
 
         <?= $form->field($model, 'login') ?>
-        <?= $form->field($model, 'password') ?>
-        <?= $form->field($model, 'confirm_password') ?>
+        <?= $form->field($model, 'password')->input('password')->label('Password') ?>
+        <?= $form->field($model, 'confirm_password')->input('password')->label('Confirm Password') ?>
         <?= $form->field($model, 'name') ?>
-    
+
         <div class="form-group">
             <?= Html::submitButton('Submit', ['class' => 'btn btn-primary']) ?>
         </div>

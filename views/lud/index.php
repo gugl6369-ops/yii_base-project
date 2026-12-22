@@ -11,6 +11,11 @@ use yii\grid\GridView;
 
 $this->title = 'Luds';
 $this->params['breadcrumbs'][] = $this->title;
+function typeGet(int $i)
+{
+    $types = Lud::TYPE;
+    return $types[$i];
+}
 ?>
 <div class="lud-index">
 
@@ -29,7 +34,12 @@ $this->params['breadcrumbs'][] = $this->title;
             'name',
             'tel',
             'email:email',
-            'type',
+            [
+                'attribute' => 'type',
+                'value' => function ($model) {
+                    return typeGet($model->type);
+                }
+            ],
             [
                 'class' => ActionColumn::className(),
                 'urlCreator' => function ($action, Lud $model, $key, $index, $column) {

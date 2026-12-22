@@ -34,7 +34,6 @@ $this->params['breadcrumbs'][] = $this->title;
             'tel',
             'email:email',
             'type',
-            'user_id',
         ],
     ]) ?>
 

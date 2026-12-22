@@ -86,7 +86,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                                 'class' => 'form-control',
                                 'placeholder' => 'Password',
                             ],
-                        ])->passwordInput()->label('Your Password', $labelOptions) ?>
+                        ])->passwordInput()->label('Your Password', $labelOptions)->input('password'); ?>
                     </div>
 
                     <div class="mb-4">

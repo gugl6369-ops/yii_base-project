@@ -40,7 +40,7 @@ class LudController extends Controller
     public function actionIndex()
     {
         $dataProvider = new ActiveDataProvider([
-            'query' => Lud::find()->addSelect(['name', 'tel','email', 'type'])->where(['user_id' => Yii::$app->user->identity->id]),
+            'query' => Lud::find()->addSelect(['name', 'tel','email', 'type'])->where(['user_id' => Yii::$app->user->identity->id])->with(),
             /*
             'pagination' => [
                 'pageSize' => 50
@@ -78,9 +78,11 @@ class LudController extends Controller
      */
     public function actionCreate()
     {
+        $user_id = Yii::$app->user->identity->id;
         $model = new Lud();
 
         if ($this->request->isPost) {
+            $model['user_id'] = $user_id;
             if ($model->load($this->request->post()) && $model->save()) {
                 return $this->redirect(['view', 'id' => $model->id]);
             }
@@ -90,6 +92,7 @@ class LudController extends Controller
 
         return $this->render('create', [
             'model' => $model,
+            'type' => Lud::TYPE,
         ]);
     }
 

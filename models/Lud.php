@@ -20,7 +20,8 @@ use Yii;
 class Lud extends \yii\db\ActiveRecord
 {
 
-//    public $type = ['Организация','Физическое лицо'];
+    public const TYPE = ['Организация', 'Физическое лицо'];
+
     /**
      * {@inheritdoc}
      */
@@ -37,6 +38,7 @@ class Lud extends \yii\db\ActiveRecord
         return [
             [['name', 'tel', 'email', 'type', 'user_id'], 'required'],
             [['type', 'user_id'], 'integer'],
+            [['type'], 'in', 'range' => array_keys(self::TYPE)],
             [['name', 'tel', 'email'], 'string', 'max' => 255],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
         ];
@@ -75,6 +77,11 @@ class Lud extends \yii\db\ActiveRecord
     public function getUser()
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
+    }
+
+    public function getTypeList(): array
+    {
+        return self::TYPE;
     }
 
 }
